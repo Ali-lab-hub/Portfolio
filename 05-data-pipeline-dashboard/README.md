@@ -17,7 +17,19 @@ streamlit run dashboard.py
 ```
 
 ## Results
-> After running, copy your MAE numbers from `data/metrics.json` here and note honestly whether the model beats the baseline in each city.
+Evaluated on the last 60 days of each city (time-based split, no shuffling).
+
+| City | Gradient Boosting MAE (°C) | Baseline MAE (°C) |
+|---|---|---|
+| Astana | 1.866 | 1.72 |
+| Almaty | 2.067 | 1.837 |
+| London | 1.641 | 1.635 |
+
+<img width="1878" height="805" alt="image" src="https://github.com/user-attachments/assets/734e28ae-c261-468f-a3d6-90edd2e4da1b" />
+
+
+
+**Finding:** the model did not beat the "tomorrow = today" baseline in any city. Day-to-day temperature changes slowly, so persistence is a strong baseline, and my lag/seasonality features added little. Predicting the *change* in temperature, or adding weather features such as humidity, wind and pressure, would be the next experiments.
 
 ## Next steps
 - Add more features (humidity, wind), try multi-day horizons, schedule the pipeline with GitHub Actions or cron.
