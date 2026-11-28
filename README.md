@@ -1,4 +1,4 @@
-# AI Developer Portfolio
+#Portfolio
 
 | # | Project | Skills shown |
 |---|---|---|
