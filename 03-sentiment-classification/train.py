@@ -19,7 +19,7 @@ p.add_argument("--skip-transformer", action="store_true")
 p.add_argument("--epochs", type=int, default=2)
 args = p.parse_args()
 
-ds = load_dataset("imdb")
+ds = load_dataset("stanfordnlp/imdb")
 train = ds["train"].shuffle(seed=42).select(range(args.n_train))
 test = ds["test"].shuffle(seed=42).select(range(args.n_test))
 y_test = np.array(test["label"])
