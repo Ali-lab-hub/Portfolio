@@ -23,15 +23,18 @@ docker build -t ml-api .
 docker run -p 8000:8000 ml-api
 ```
 
-## Deploy (free live demo)
-Push to GitHub, then create a Web Service on Render.com or Fly.io pointing at the repo (Docker runtime). Add the live URL here:
-**Live demo: _your-url_/docs**
+## Results
+Evaluated on a held-out test set (20% of the data, stratified split).
 
-## Design decisions
-- Model and scaler are one sklearn `Pipeline`, so preprocessing can't drift between training and serving.
-- Pydantic validates input; wrong-length input returns 422 instead of crashing.
-- Training runs at image build time, so the container is self-contained.
+| Metric | Value |
+|---|---|
+| Accuracy | 0.9561 |
+| ROC AUC | 0.9932 |
 
-## Next steps
-- Model versioning, request logging, a CI workflow that runs `pytest` on every push.
-- Note: demo only, not a medical tool.
+Example request to `/predict` and the API response:
+
+<img width="1241" height="1082" alt="image" src="https://github.com/user-attachments/assets/d700867b-68d0-44b6-b60c-823f520b8ec5" />
+
+
+
+**Note:** this is a demo of model serving on a public dataset, not a medical tool. Accuracy alone is not enough for a real screening task, where the cost of missing a malignant case (recall) matters most. That would be the first thing to examine next.
