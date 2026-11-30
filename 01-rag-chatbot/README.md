@@ -21,7 +21,4 @@ Or CLI: `python rag.py paper.pdf "What is the main result?"`
 - Metadata (file, page) is stored with each chunk, which enables citations.
 - Model name is configurable via `CLAUDE_MODEL`.
 
-## Limitations / next steps
-- Character chunking ignores document structure (try section-aware or semantic chunking).
-- No reranker; adding a cross-encoder rerank would improve precision.
-- No automatic evaluation yet: add a small Q&A set and measure retrieval hit-rate@k and answer faithfulness.
+
