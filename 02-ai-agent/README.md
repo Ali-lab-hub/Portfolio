@@ -21,6 +21,4 @@ python agent.py "Search for the latest stable Python version and how many years 
 - Tool errors are returned to the model as text so it can retry or change approach.
 - Tool output is truncated to keep context small.
 
-## Next steps
-- Add conversation memory, parallel tool calls, and a test suite with mocked tools.
-- Log token usage and cost per run.
+
